@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daria Mironova</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #F7F4EF;
+    --charcoal: #1A1A1A;
+    --warm-black: #0D0D0B;
+    --gold: #B8974A;
+    --gold-light: #D4B170;
+    --mid-gray: #7A7A78;
+    --light-gray: #E8E5E0;
+    --white: #FFFFFF;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Montserrat', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--charcoal);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(247, 244, 239, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--light-gray);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--mid-gray);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--charcoal); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+  }
+
+  .hero-text {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 4rem;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 5vw, 6rem);
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: 0.02em;
+    color: var(--warm-black);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: var(--mid-gray);
+    letter-spacing: 0.08em;
+    margin-bottom: 2.5rem;
+    font-style: italic;
+  }
+
+  .hero-bio {
+    font-size: 0.82rem;
+    line-height: 1.9;
+    color: var(--mid-gray);
+    max-width: 480px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .hero-cta-row {
+    display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 500;
+    font-family: var(--sans);
+    color: var(--white);
+    background: var(--charcoal);
+    border: none;
+    padding: 1rem 2.2rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.3s;
+  }
+
+  .btn-primary:hover { background: var(--gold); }
+
+  .btn-ghost {
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 500;
+    font-family: var(--sans);
+    color: var(--charcoal);
+    background: transparent;
+    border: 0.5px solid var(--charcoal);
+    padding: 1rem 2.2rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+  }
+
+  .btn-ghost:hover { background: var(--charcoal); color: var(--white); }
+
+  .hero-visual {
+    position: relative;
+    background: var(--charcoal);
+    display: flex; align-items: flex-end;
+    overflow: hidden;
+  }
+
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(184,151,74,0.04) 40px,
+      rgba(184,151,74,0.04) 41px
+    );
+  }
+
+  .hero-stat-block {
+    position: relative;
+    padding: 3rem;
+    width: 100%;
+  }
+
+  .hero-stat-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  .hero-stat-num {
+    font-family: var(--serif);
+    font-size: 4rem;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .hero-stat-sub {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em;
+    font-weight: 300;
+  }
+
+  .hero-stat-divider {
+    width: 1px; height: 60px;
+    background: rgba(184,151,74,0.4);
+    margin: 1.5rem 0;
+  }
+
+  .hero-initials {
+    position: absolute;
+    top: 3rem; right: 3rem;
+    font-family: var(--serif);
+    font-size: 8rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    pointer-events: none;
+    font-style: italic;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+
+  .section-eyebrow {
+    font-size: 0.58rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--warm-black);
+    margin-bottom: 1rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .section-subtitle {
+    font-size: 0.78rem;
+    color: var(--mid-gray);
+    line-height: 1.8;
+    max-width: 560px;
+    font-weight: 300;
+  }
+
+  .section-divider {
+    width: 48px; height: 1px;
+    background: var(--gold);
+    margin: 2rem 0;
+  }
+
+  /* EXPERIENCE BRANDS */
+  #experience { background: var(--white); }
+
+  .exp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .exp-card {
+    border: 0.5px solid var(--light-gray);
+    padding: 2rem;
+    transition: border-color 0.3s, transform 0.3s;
+    background: var(--white);
+  }
+
+  .exp-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .exp-card-period {
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .exp-card-company {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 0.25rem;
+    letter-spacing: 0.02em;
+  }
+
+  .exp-card-role {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--mid-gray);
+    font-weight: 500;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .exp-card-desc {
+    font-size: 0.75rem;
+    line-height: 1.75;
+    color: var(--mid-gray);
+    font-weight: 300;
+  }
+
+  .exp-card-metric {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 0.5px solid var(--light-gray);
+    display: flex; gap: 1.5rem;
+  }
+
+  .metric-item { }
+
+  .metric-num {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .metric-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    color: var(--mid-gray);
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+    font-weight: 500;
+  }
+
+  /* BRAND LOGOS */
+  #brands { background: var(--cream); }
+
+  .brands-marquee-wrap {
+    margin-top: 3rem;
+    overflow: hidden;
+    border-top: 0.5px solid var(--light-gray);
+    border-bottom: 0.5px solid var(--light-gray);
+    padding: 2rem 0;
+  }
+
+  .brands-marquee {
+    display: flex;
+    gap: 0;
+    animation: marquee 30s linear infinite;
+    width: max-content;
+  }
+
+  .brands-marquee:hover { animation-play-state: paused; }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .brand-item {
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 3.5rem;
+    border-right: 0.5px solid var(--light-gray);
+    min-width: 160px;
+  }
+
+  .brand-name {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    transition: color 0.3s;
+    white-space: nowrap;
+  }
+
+  .brand-item:hover .brand-name { color: var(--gold); }
+
+  /* SKILLS */
+  #skills { background: var(--charcoal); }
+
+  #skills .section-title { color: var(--cream); }
+  #skills .section-eyebrow { color: var(--gold); }
+  #skills .section-subtitle { color: rgba(247,244,239,0.5); }
+  #skills .section-divider { background: var(--gold); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    margin-top: 3.5rem;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .skill-cell {
+    background: var(--charcoal);
+    padding: 2.5rem 2rem;
+    transition: background 0.3s;
+  }
+
+  .skill-cell:hover { background: #222220; }
+
+  .skill-cell-icon {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 1rem;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .skill-cell-title {
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 0.75rem;
+  }
+
+  .skill-cell-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+
+  .skill-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: rgba(247,244,239,0.5);
+    border: 0.5px solid rgba(255,255,255,0.15);
+    padding: 0.3rem 0.7rem;
+    font-weight: 400;
+    transition: all 0.3s;
+  }
+
+  .skill-tag:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .skill-tag.gold {
+    border-color: rgba(184,151,74,0.5);
+    color: var(--gold-light);
+  }
+
+  /* EXPERTISE / CONSULTING */
+  #consulting { background: var(--white); }
+
+  .consulting-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    margin-top: 3.5rem;
+    align-items: start;
+  }
+
+  .consulting-services {
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+
+  .service-item {
+    display: flex; gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 0.5px solid var(--light-gray);
+  }
+
+  .service-num {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--gold);
+    min-width: 2rem;
+    line-height: 1;
+  }
+
+  .service-content {}
+
+  .service-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 0.5rem;
+  }
+
+  .service-desc {
+    font-size: 0.75rem;
+    line-height: 1.75;
+    color: var(--mid-gray);
+    font-weight: 300;
+  }
+
+  .consulting-cta-panel {
+    background: var(--charcoal);
+    padding: 3.5rem;
+    position: sticky;
+    top: 6rem;
+  }
+
+  .cta-panel-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-panel-heading {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-panel-heading em { font-style: italic; color: var(--gold); }
+
+  .cta-panel-body {
+    font-size: 0.75rem;
+    line-height: 1.85;
+    color: rgba(247,244,239,0.55);
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+  }
+
+  .cta-contact-detail {
+    display: flex; flex-direction: column; gap: 0.75rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 0.5px solid rgba(255,255,255,0.1);
+  }
+
+  .contact-row {
+    display: flex; gap: 1rem; align-items: center;
+  }
+
+  .contact-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(247,244,239,0.3);
+    font-weight: 500;
+    min-width: 60px;
+  }
+
+  .contact-value {
+    font-size: 0.72rem;
+    color: var(--cream);
+    font-weight: 300;
+  }
+
+  .btn-gold {
+    display: inline-block;
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 500;
+    font-family: var(--sans);
+    color: var(--charcoal);
+    background: var(--gold);
+    border: none;
+    padding: 1rem 2.2rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.3s;
+    width: 100%;
+    text-align: center;
+  }
+
+  .btn-gold:hover { background: var(--gold-light); }
+
+  /* ACHIEVEMENTS */
+  #achievements { background: var(--cream); }
+
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 3.5rem;
+    border: 0.5px solid var(--light-gray);
+  }
+
+  .achievement-cell {
+    padding: 2.5rem 2rem;
+    border-right: 0.5px solid var(--light-gray);
+    transition: background 0.3s;
+  }
+
+  .achievement-cell:last-child { border-right: none; }
+  .achievement-cell:hover { background: var(--white); }
+
+  .achievement-num {
+    font-family: var(--serif);
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .achievement-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  /* PORTFOLIO / PROJECTS */
+  #projects { background: var(--white); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .project-card {
+    border: 0.5px solid var(--light-gray);
+    overflow: hidden;
+    transition: border-color 0.3s;
+    cursor: default;
+  }
+
+  .project-card:hover { border-color: var(--gold); }
+
+  .project-card-visual {
+    height: 160px;
+    background: var(--charcoal);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card-visual .bg-pattern {
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 20px,
+      rgba(184,151,74,0.06) 20px,
+      rgba(184,151,74,0.06) 21px
+    );
+  }
+
+  .project-card-visual-label {
+    font-family: var(--serif);
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    font-weight: 300;
+    position: relative;
+  }
+
+  .project-card-body { padding: 1.5rem; }
+
+  .project-card-year {
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .project-card-title {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+
+  .project-card-desc {
+    font-size: 0.72rem;
+    line-height: 1.7;
+    color: var(--mid-gray);
+    font-weight: 300;
+  }
+
+  .project-tag-row {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    margin-top: 1rem;
+  }
+
+  .project-tag {
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    border: 0.5px solid var(--light-gray);
+    padding: 0.2rem 0.5rem;
+    font-weight: 500;
+  }
+
+  /* BLOG TEASER */
+  #blog { background: var(--cream); }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .blog-card {
+    border: 0.5px solid var(--light-gray);
+    background: var(--white);
+    overflow: hidden;
+    transition: border-color 0.3s;
+    cursor: pointer;
+  }
+
+  .blog-card:hover { border-color: var(--gold); }
+
+  .blog-card-header {
+    height: 200px;
+    background: var(--charcoal);
+    position: relative;
+    display: flex; align-items: flex-end;
+    padding: 1.5rem;
+    overflow: hidden;
+  }
+
+  .blog-card:nth-child(2) .blog-card-header { height: 140px; }
+  .blog-card:nth-child(3) .blog-card-header { height: 140px; }
+
+  .blog-card-header .bg-pattern {
+    position: absolute; inset: 0;
+  }
+
+  .blog-card:nth-child(1) .bg-pattern {
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(184,151,74,0.07) 28px, rgba(184,151,74,0.07) 29px);
+  }
+
+  .blog-card:nth-child(2) .bg-pattern {
+    background-image: repeating-linear-gradient(90deg, transparent, transparent 28px, rgba(184,151,74,0.07) 28px, rgba(184,151,74,0.07) 29px);
+  }
+
+  .blog-card:nth-child(3) .bg-pattern {
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(184,151,74,0.07) 20px, rgba(184,151,74,0.07) 21px);
+  }
+
+  .blog-card-category {
+    position: relative;
+    font-size: 0.55rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .blog-card-body { padding: 1.5rem; }
+
+  .blog-card-date {
+    font-size: 0.58rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .blog-card-title {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    line-height: 1.3;
+    margin-bottom: 0.75rem;
+  }
+
+  .blog-card:nth-child(1) .blog-card-title { font-size: 1.4rem; }
+
+  .blog-card-excerpt {
+    font-size: 0.72rem;
+    line-height: 1.7;
+    color: var(--mid-gray);
+    font-weight: 300;
+  }
+
+  .blog-card:nth-child(2) .blog-card-excerpt,
+  .blog-card:nth-child(3) .blog-card-excerpt { display: none; }
+
+  .blog-read-more {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-top: 1rem;
+    text-decoration: none;
+  }
+
+  .blog-read-more::after { content: '→'; }
+
+  /* FOOTER */
+  footer {
+    background: var(--warm-black);
+    padding: 4rem 4rem 2rem;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4rem;
+    padding-bottom: 3rem;
+    border-bottom: 0.5px solid rgba(255,255,255,0.08);
+    margin-bottom: 2rem;
+  }
+
+  .footer-brand-name {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--cream);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.75rem;
+    font-style: italic;
+  }
+
+  .footer-brand-desc {
+    font-size: 0.7rem;
+    color: rgba(247,244,239,0.35);
+    line-height: 1.7;
+    font-weight: 300;
+    max-width: 260px;
+  }
+
+  .footer-col-title {
+    font-size: 0.58rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 1.25rem;
+  }
+
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+
+  .footer-links a {
+    font-size: 0.72rem;
+    color: rgba(247,244,239,0.45);
+    text-decoration: none;
+    font-weight: 300;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--cream); }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .footer-copy {
+    font-size: 0.62rem;
+    color: rgba(247,244,239,0.2);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+  }
+
+  .footer-tagline {
+    font-family: var(--serif);
+    font-size: 0.85rem;
+    font-style: italic;
+    color: rgba(247,244,239,0.25);
+  }
+
+  /* FADE IN */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Daria Mironova</a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#consulting">Consulting</a></li>
+    <li><a href="#blog">Insights</a></li>
+    <li><a href="#consulting">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Marketing Strategist · AI Specialist · Luxury Brand Expert</div>
+    <h1 class="hero-name">Daria<br><em>Mironova</em></h1>
+    <p class="hero-title">Brand Strategy & AI Marketing</p>
+    <div class="section-divider"></div>
+    <p class="hero-bio">Dynamic marketing and communication professional with 10+ years specialising in strategic partnerships, brand management and luxury brand activation. MSc in AI for Marketing from IULM Milano — graduated with honours. Based in Milan.</p>
+    <div class="hero-cta-row">
+      <a href="#consulting" class="btn-primary">Work With Me</a>
+      <a href="#projects" class="btn-ghost">View Portfolio</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-pattern"></div>
+    <div class="hero-initials">DM</div>
+    <div class="hero-stat-block">
+      <div class="hero-stat-label">Years of Excellence</div>
+      <div class="hero-stat-num">10+</div>
+      <div class="hero-stat-sub">Luxury Brand Experience</div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat-label">Revenue Generated</div>
+      <div class="hero-stat-num">€500K+</div>
+      <div class="hero-stat-sub">From Strategic Partnerships</div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat-label">Education</div>
+      <div class="hero-stat-num">MSc</div>
+      <div class="hero-stat-sub">AI for Marketing — Honours · IULM Milano</div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-eyebrow">By the numbers</div>
+  <h2 class="section-title">A decade of<br><em>measurable impact</em></h2>
+  <div class="section-divider"></div>
+  <div class="achievements-grid fade-in">
+    <div class="achievement-cell">
+      <div class="achievement-num">38%</div>
+      <div class="achievement-label">Turnover Growth<br>Fashion District</div>
+    </div>
+    <div class="achievement-cell">
+      <div class="achievement-num">200%</div>
+      <div class="achievement-label">Email Conversion<br>Improvement</div>
+    </div>
+    <div class="achievement-cell">
+      <div class="achievement-num">€550K</div>
+      <div class="achievement-label">Partnership Revenue<br>Secured Lifetime</div>
+    </div>
+    <div class="achievement-cell">
+      <div class="achievement-num">45%</div>
+      <div class="achievement-label">Traffic Growth<br>YOY</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-eyebrow">Professional Timeline</div>
+  <h2 class="section-title">Experience in<br><em>premium markets</em></h2>
+  <div class="section-divider"></div>
+  <p class="section-subtitle">A career built at the intersection of luxury brand strategy, digital transformation and AI-powered marketing across Italy and Russia.</p>
+  <div class="exp-grid fade-in">
+    <div class="exp-card">
+      <div class="exp-card-period">2024 – 2025</div>
+      <div class="exp-card-company">Cristallerie Italiane</div>
+      <div class="exp-card-role">Brand Strategy & Product Manager · Milan</div>
+      <p class="exp-card-desc">Led full brand and go-to-market for a new premium homeware brand: market positioning, content strategy, e-commerce launch and CRM implementation from zero.</p>
+      <div class="exp-card-metric">
+        <div class="metric-item">
+          <div class="metric-num">1mo</div>
+          <div class="metric-label">E-comm Launch</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-num">+15%</div>
+          <div class="metric-label">Loyal Client Rev.</div>
+        </div>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-card-period">2023 – 2024</div>
+      <div class="exp-card-company">Independent</div>
+      <div class="exp-card-role">Sponsorship Project Manager · Milan</div>
+      <p class="exp-card-desc">Developed strategic partnerships with world-renowned luxury brands, securing €200K in annual marketing budget allocations to strengthen brand image.</p>
+      <div class="exp-card-metric">
+        <div class="metric-item">
+          <div class="metric-num">€200K</div>
+          <div class="metric-label">Budget Secured</div>
+        </div>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-card-period">2019 – 2023</div>
+      <div class="exp-card-company">Babochka</div>
+      <div class="exp-card-role">AI & Strategy Marketing Manager · St. Petersburg</div>
+      <p class="exp-card-desc">Team lead of marketing department for Russia's leading luxury multibrand retailer. 360° strategies for Chanel, Dior, Valentino. AI optimised content and CRM systems driving 38% revenue growth.</p>
+      <div class="exp-card-metric">
+        <div class="metric-item">
+          <div class="metric-num">38%</div>
+          <div class="metric-label">Revenue Growth</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-num">€250K</div>
+          <div class="metric-label">Sponsorships</div>
+        </div>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-card-period">2015 – 2018</div>
+      <div class="exp-card-company">Ferrari</div>
+      <div class="exp-card-role">PR & Marketing Manager · St. Petersburg</div>
+      <p class="exp-card-desc">Planned and executed PR campaigns to strengthen Ferrari's premium positioning, including CRM launch, e-commerce and exclusive client events. First project: F1 drivers press conference at age 22.</p>
+      <div class="exp-card-metric">
+        <div class="metric-item">
+          <div class="metric-num">+19%</div>
+          <div class="metric-label">Revenue YOY</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-num">-21%</div>
+          <div class="metric-label">Marketing Cost</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND LOGOS -->
+<section id="brands" style="padding-top: 4rem; padding-bottom: 4rem;">
+  <div class="section-eyebrow">Brands I've worked with</div>
+  <h2 class="section-title" style="font-size: 1.8rem;">An uncompromising <em>clientele</em></h2>
+  <div class="brands-marquee-wrap">
+    <div class="brands-marquee" id="marquee">
+      <div class="brand-item"><span class="brand-name">Chanel</span></div>
+      <div class="brand-item"><span class="brand-name">Dior</span></div>
+      <div class="brand-item"><span class="brand-name">Ferrari</span></div>
+      <div class="brand-item"><span class="brand-name">Valentino</span></div>
+      <div class="brand-item"><span class="brand-name">Loewe</span></div>
+      <div class="brand-item"><span class="brand-name">Louis Vuitton</span></div>
+      <div class="brand-item"><span class="brand-name">Prada</span></div>
+      <div class="brand-item"><span class="brand-name">Fendi</span></div>
+      <div class="brand-item"><span class="brand-name">Armani</span></div>
+      <div class="brand-item"><span class="brand-name">Omega</span></div>
+      <div class="brand-item"><span class="brand-name">Bulgari</span></div>
+      <div class="brand-item"><span class="brand-name">Loro Piana</span></div>
+      <div class="brand-item"><span class="brand-name">Brunello Cucinelli</span></div>
+      <div class="brand-item"><span class="brand-name">Stella McCartney</span></div>
+      <div class="brand-item"><span class="brand-name">Zegna</span></div>
+      <div class="brand-item"><span class="brand-name">Moncler</span></div>
+      <div class="brand-item"><span class="brand-name">Khaite</span></div>
+      <div class="brand-item"><span class="brand-name">Jil Sander</span></div>
+      <div class="brand-item"><span class="brand-name">Marni</span></div>
+      <div class="brand-item"><span class="brand-name">Versace</span></div>
+      <!-- Duplicate for seamless loop -->
+      <div class="brand-item"><span class="brand-name">Chanel</span></div>
+      <div class="brand-item"><span class="brand-name">Dior</span></div>
+      <div class="brand-item"><span class="brand-name">Ferrari</span></div>
+      <div class="brand-item"><span class="brand-name">Valentino</span></div>
+      <div class="brand-item"><span class="brand-name">Loewe</span></div>
+      <div class="brand-item"><span class="brand-name">Louis Vuitton</span></div>
+      <div class="brand-item"><span class="brand-name">Prada</span></div>
+      <div class="brand-item"><span class="brand-name">Fendi</span></div>
+      <div class="brand-item"><span class="brand-name">Armani</span></div>
+      <div class="brand-item"><span class="brand-name">Omega</span></div>
+      <div class="brand-item"><span class="brand-name">Bulgari</span></div>
+      <div class="brand-item"><span class="brand-name">Loro Piana</span></div>
+      <div class="brand-item"><span class="brand-name">Brunello Cucinelli</span></div>
+      <div class="brand-item"><span class="brand-name">Stella McCartney</span></div>
+      <div class="brand-item"><span class="brand-name">Zegna</span></div>
+      <div class="brand-item"><span class="brand-name">Moncler</span></div>
+      <div class="brand-item"><span class="brand-name">Khaite</span></div>
+      <div class="brand-item"><span class="brand-name">Jil Sander</span></div>
+      <div class="brand-item"><span class="brand-name">Marni</span></div>
+      <div class="brand-item"><span class="brand-name">Versace</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-eyebrow">Capabilities</div>
+  <h2 class="section-title">Skills at the frontier<br>of <em>luxury & technology</em></h2>
+  <div class="section-divider"></div>
+  <p class="section-subtitle">Bridging the world of premium brand strategy with the cutting edge of artificial intelligence, extended reality and 3D innovation.</p>
+  <div class="skills-grid fade-in">
+    <div class="skill-cell">
+      <div class="skill-cell-icon">AI</div>
+      <div class="skill-cell-title">Artificial Intelligence</div>
+      <div class="skill-cell-tags">
+        <span class="skill-tag gold">AI Content Creation</span>
+        <span class="skill-tag gold">Prompt Engineering</span>
+        <span class="skill-tag gold">RAG Systems</span>
+        <span class="skill-tag">GPT / Claude Projects</span>
+        <span class="skill-tag">AI Automations</span>
+        <span class="skill-tag">AI Image & Video</span>
+        <span class="skill-tag">AI SEO Strategy</span>
+        <span class="skill-tag">MSc AI for Marketing</span>
+      </div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cell-icon">XR</div>
+      <div class="skill-cell-title">Extended Reality</div>
+      <div class="skill-cell-tags">
+        <span class="skill-tag gold">AR/VR Marketing</span>
+        <span class="skill-tag gold">AR Social Filters</span>
+        <span class="skill-tag">Immersive Brand Experiences</span>
+        <span class="skill-tag">Metaverse Strategy</span>
+        <span class="skill-tag">XR Campaign Design</span>
+        <span class="skill-tag">Spatial Commerce</span>
+      </div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cell-icon">3D</div>
+      <div class="skill-cell-title">3D & Digital Production</div>
+      <div class="skill-cell-tags">
+        <span class="skill-tag gold">3D Product Visualisation</span>
+        <span class="skill-tag gold">AI Enhanced Photography</span>
+        <span class="skill-tag">Figma / Miro</span>
+        <span class="skill-tag">Adobe PS & Illustrator</span>
+        <span class="skill-tag">Web Design</span>
+        <span class="skill-tag">Lovable / Claude</span>
+      </div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cell-icon">360°</div>
+      <div class="skill-cell-title">Brand Strategy</div>
+      <div class="skill-cell-tags">
+        <span class="skill-tag gold">360° Marketing Strategy</span>
+        <span class="skill-tag gold">Brand Positioning</span>
+        <span class="skill-tag">Go-to-Market</span>
+        <span class="skill-tag">Omnichannel</span>
+        <span class="skill-tag">Consumer Insights</span>
+        <span class="skill-tag">Competitive Analysis</span>
+        <span class="skill-tag">Visual Identity</span>
+        <span class="skill-tag">Storytelling</span>
+      </div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cell-icon">CRM</div>
+      <div class="skill-cell-title">Data & Automation</div>
+      <div class="skill-cell-tags">
+        <span class="skill-tag gold">CRM Strategy</span>
+        <span class="skill-tag gold">Marketing Automation</span>
+        <span class="skill-tag">HubSpot / ActiveCampaign</span>
+        <span class="skill-tag">Tableau / Looker Studio</span>
+        <span class="skill-tag">SEMrush / Google Trends</span>
+        <span class="skill-tag">Excel Pivots</span>
+        <span class="skill-tag">A/B Testing</span>
+      </div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cell-icon">€</div>
+      <div class="skill-cell-title">Partnerships & Events</div>
+      <div class="skill-cell-tags">
+        <span class="skill-tag gold">Strategic Sponsorships</span>
+        <span class="skill-tag gold">Event Management 800+</span>
+        <span class="skill-tag">Media Budget Planning</span>
+        <span class="skill-tag">Stakeholder Management</span>
+        <span class="skill-tag">Team Leadership</span>
+        <span class="skill-tag">PR Campaigns</span>
+        <span class="skill-tag">Influencer Strategy</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-eyebrow">Selected Work</div>
+  <h2 class="section-title">Portfolio of<br><em>landmark projects</em></h2>
+  <div class="section-divider"></div>
+  <p class="section-subtitle">From Hermitage Museum galas to AI-enhanced product campaigns — a decade of high-impact activations for the world's most coveted brands.</p>
+  <div class="projects-grid fade-in">
+    <div class="project-card">
+      <div class="project-card-visual">
+        <div class="bg-pattern"></div>
+        <span class="project-card-visual-label">Hermitage · Luxury Exhibition</span>
+      </div>
+      <div class="project-card-body">
+        <div class="project-card-year">2018</div>
+        <div class="project-card-title">Fashion Exhibit at The Hermitage</div>
+        <p class="project-card-desc">MET Gala-styled multi-brand archive exhibition. 30 brands, 20K+ visitors, €300K PR value. Guest of Honour: Stella McCartney. Publications in Vogue, Harper's Bazaar, Tatler.</p>
+        <div class="project-tag-row">
+          <span class="project-tag">Event</span>
+          <span class="project-tag">PR</span>
+          <span class="project-tag">Partnerships</span>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-card-visual">
+        <div class="bg-pattern"></div>
+        <span class="project-card-visual-label">Staronevsky Fashion District</span>
+      </div>
+      <div class="project-card-body">
+        <div class="project-card-year">2019 – 2021</div>
+        <div class="project-card-title">Luxury Fashion District Launch</div>
+        <p class="project-card-desc">Created St. Petersburg's answer to Milan's Montenapoleone. 22 brands (LV, Dior, Omega, Bulgari), €400K sponsorships, 45% traffic growth, 38% sales uplift.</p>
+        <div class="project-tag-row">
+          <span class="project-tag">Strategy</span>
+          <span class="project-tag">Sponsorships</span>
+          <span class="project-tag">OOH</span>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-card-visual">
+        <div class="bg-pattern"></div>
+        <span class="project-card-visual-label">Babochka Magazine</span>
+      </div>
+      <div class="project-card-body">
+        <div class="project-card-year">2018 – 2024</div>
+        <div class="project-card-title">Luxury Print & Advertising</div>
+        <p class="project-card-desc">Owned and managed a seasonal luxury lifestyle magazine. 20+ world brand advertisers including Chanel, Fendi, Loro Piana, Celine. €550K lifetime partnership revenue, 20% YOY growth.</p>
+        <div class="project-tag-row">
+          <span class="project-tag">Media</span>
+          <span class="project-tag">Advertising</span>
+          <span class="project-tag">Content</span>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-card-visual">
+        <div class="bg-pattern"></div>
+        <span class="project-card-visual-label">Armani · Emporio Armani</span>
+      </div>
+      <div class="project-card-body">
+        <div class="project-card-year">2019 – 2024</div>
+        <div class="project-card-title">Armani Group Brand Management</div>
+        <p class="project-card-desc">Full brand management for Armani Exchange, Emporio Armani & EA7. 4 store openings, 10+ events, 1M+ campaign views, 30% revenue growth and 45% CRM database growth.</p>
+        <div class="project-tag-row">
+          <span class="project-tag">Brand Mgmt</span>
+          <span class="project-tag">Retail</span>
+          <span class="project-tag">CRM</span>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-card-visual">
+        <div class="bg-pattern"></div>
+        <span class="project-card-visual-label">AI Content Innovation</span>
+      </div>
+      <div class="project-card-body">
+        <div class="project-card-year">2024 – 2025</div>
+        <div class="project-card-title">AI-Enhanced Brand Campaigns</div>
+        <p class="project-card-desc">Led AI content creation for luxury glassware and print editorial. AI-enriched product photoshoots delivered +160% Reels views. Babochka Magazine AI photoshoot achieved +70% content views.</p>
+        <div class="project-tag-row">
+          <span class="project-tag">AI</span>
+          <span class="project-tag">Content</span>
+          <span class="project-tag">Social</span>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-card-visual">
+        <div class="bg-pattern"></div>
+        <span class="project-card-visual-label">Stella McCartney · AR Activation</span>
+      </div>
+      <div class="project-card-body">
+        <div class="project-card-year">2020</div>
+        <div class="project-card-title">Stella McCartney 360° Activation</div>
+        <p class="project-card-desc">Pop-up store with AR social filter and digital editorial supporting a young artists collaboration. Store window art installation with AR filter. Stella McCartney shared content organically. Result: 2× sales of the collection.</p>
+        <div class="project-tag-row">
+          <span class="project-tag">AR</span>
+          <span class="project-tag">Pop-up</span>
+          <span class="project-tag">Editorial</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSULTING CTA -->
+<section id="consulting">
+  <div class="section-eyebrow">Open for Collaboration</div>
+  <h2 class="section-title">Expert consulting for<br><em>premium brands</em></h2>
+  <div class="section-divider"></div>
+  <p class="section-subtitle">Available for strategic consulting engagements where luxury brand acumen meets AI-driven marketing innovation.</p>
+  <div class="consulting-layout fade-in">
+    <div class="consulting-services">
+      <div class="service-item">
+        <div class="service-num">01</div>
+        <div class="service-content">
+          <div class="service-title">Brand Strategy & Positioning</div>
+          <p class="service-desc">Full brand strategy development for premium and luxury brands — from competitive analysis and market segmentation to brand voice, visual identity guidelines and go-to-market execution.</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-num">02</div>
+        <div class="service-content">
+          <div class="service-title">AI Marketing Integration</div>
+          <p class="service-desc">Implement AI tools across your marketing operations — content creation, prompt engineering, RAG systems, automation workflows and AI-enhanced creative production to dramatically improve output at scale.</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-num">03</div>
+        <div class="service-content">
+          <div class="service-title">Strategic Partnerships & Sponsorships</div>
+          <p class="service-desc">Identify, pitch and manage high-value brand partnerships and sponsorships. Proven track record securing €500K+ in partnership revenue for luxury brands across Europe.</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-num">04</div>
+        <div class="service-content">
+          <div class="service-title">AR/XR & Immersive Experience</div>
+          <p class="service-desc">Design immersive brand activations using augmented reality, XR and 3D tools — from AR social filters and virtual showrooms to fully immersive retail and event experiences.</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-num">05</div>
+        <div class="service-content">
+          <div class="service-title">CRM & Digital Transformation</div>
+          <p class="service-desc">Build or optimise your CRM strategy, customer journey mapping, email marketing automation and e-commerce ecosystem to drive retention and lifetime value for premium clientele.</p>
+        </div>
+      </div>
+    </div>
+    <div class="consulting-cta-panel">
+      <div class="cta-panel-label">Let's Create Something Remarkable</div>
+      <h3 class="cta-panel-heading">Where luxury<br>meets <em>intelligence</em></h3>
+      <p class="cta-panel-body">With a decade at the helm of campaigns for Chanel, Ferrari, Valentino and Armani — and an MSc in AI for Marketing — I bring both the creative vision of luxury brand management and the analytical precision of modern technology. Available for consulting projects, advisory roles and brand strategy engagements.</p>
+      <div class="cta-contact-detail">
+        <div class="contact-row">
+          <span class="contact-label">Email</span>
+          <span class="contact-value">dmironova120393@gmail.com</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Phone</span>
+          <span class="contact-value">+39 388 436 97 82</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Location</span>
+          <span class="contact-value">Milano, Italy</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Languages</span>
+          <span class="contact-value">English · Italian · Russian · French</span>
+        </div>
+      </div>
+      <a href="mailto:dmironova120393@gmail.com" class="btn-gold">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="section-eyebrow">Industry Insights</div>
+  <h2 class="section-title">Perspectives on<br><em>luxury & AI</em></h2>
+  <div class="section-divider"></div>
+  <div class="blog-grid fade-in">
+    <div class="blog-card">
+      <div class="blog-card-header">
+        <div class="bg-pattern"></div>
+        <span class="blog-card-category">AI & Luxury</span>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-card-date">Coming Soon</div>
+        <h3 class="blog-card-title">How AI is Rewriting the Rules of Luxury Marketing</h3>
+        <p class="blog-card-excerpt">The tension between exclusivity and algorithmic scale has never been more acute. Premium brands are discovering that AI, wielded with discernment, doesn't dilute their mystique — it amplifies it.</p>
+        <a href="#" class="blog-read-more">Read Article</a>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-card-header">
+        <div class="bg-pattern"></div>
+        <span class="blog-card-category">Brand Strategy</span>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-card-date">Coming Soon</div>
+        <h3 class="blog-card-title">Strategic Partnerships in the Age of Scarcity Marketing</h3>
+        <a href="#" class="blog-read-more">Read Article</a>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-card-header">
+        <div class="bg-pattern"></div>
+        <span class="blog-card-category">XR & Experience</span>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-card-date">Coming Soon</div>
+        <h3 class="blog-card-title">AR Activations That Actually Convert: Lessons From Fashion Retail</h3>
+        <a href="#" class="blog-read-more">Read Article</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">Daria Mironova</div>
+      <p class="footer-brand-desc">Brand strategist, AI marketing specialist and luxury consultant. Based in Milano. Open to international engagements.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigation</div>
+      <ul class="footer-links">
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#consulting">Consulting</a></li>
+        <li><a href="#blog">Insights</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Connect</div>
+      <ul class="footer-links">
+        <li><a href="mailto:dmironova120393@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/daria-mironova-7b954b64/" target="_blank">LinkedIn</a></li>
+        <li><a href="tel:+393884369782">+39 388 436 97 82</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Daria Mironova · Milano</span>
+    <span class="footer-tagline">Strategy. Intelligence. Elegance.</span>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
